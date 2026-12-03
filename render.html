@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>World News Broadsheet - Thursday, 3 December 2026</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1024px;
+      height: 1024px;
+      overflow: hidden;
+      background: #F4EFE4;
+      color: #121A2B;
+      font-family: "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      width: 1024px;
+      height: 1024px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #F4EFE4;
+    }
+
+    /* BAND 1: MASTHEAD (74px) */
+    .masthead {
+      height: 74px;
+      flex-shrink: 0;
+      background: #121A2B;
+      border-bottom: 3px solid #D4A13E;
+      padding: 6px 12px 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .masthead-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .masthead-date {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: 0.5px;
+      color: #FAF7F0;
+      white-space: nowrap;
+    }
+    .masthead-kicker {
+      margin-top: 4px;
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: #E4BA58;
+      white-space: nowrap;
+    }
+    .market-grid {
+      display: grid;
+      grid-template-columns: 126px 126px;
+      grid-template-rows: 26px 26px;
+      gap: 4px 6px;
+      flex-shrink: 0;
+    }
+    .pill {
+      background: #1D283F;
+      border: 1px solid #3B4B63;
+      border-radius: 3px;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #FAF7F0;
+    }
+    .pill-lbl {
+      color: #C8BEA8;
+      font-size: 9.5px;
+    }
+    .val-amber { color: #F2B84B; }
+    .val-up { color: #52E094; }
+    .val-dn { color: #FF7676; }
+
+    /* BAND 2: 4-PANEL ILLUSTRATED HERO STRIP (238px) */
+    .hero-strip {
+      height: 238px;
+      flex-shrink: 0;
+      padding: 5px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 246px);
+      gap: 8px;
+      background: #F4EFE4;
+      border-bottom: 1px solid #C8BEA8;
+    }
+    .hero-card {
+      width: 246px;
+      height: 227px;
+      background: #FAF7F0;
+      border: 1px solid #C8BEA8;
+      border-top-width: 3px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .hero-card.crimson { border-top-color: #B8292F; }
+    .hero-card.amber { border-top-color: #C9781A; }
+    .hero-card.teal { border-top-color: #186A70; }
+    .hero-card.navy { border-top-color: #121A2B; }
+    .hero-art {
+      width: 244px;
+      height: 132px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .hero-body {
+      padding: 5px 6px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+    }
+    .hero-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .pin-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #FAF7F0;
+      flex-shrink: 0;
+    }
+    .hero-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .tag-crimson { color: #B8292F; }
+    .tag-amber { color: #A65E0E; }
+    .tag-teal { color: #186A70; }
+    .tag-navy { color: #121A2B; }
+    .hero-hed {
+      margin: 0 0 3px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.2px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.1px;
+      color: #121A2B;
+    }
+    .hero-sum {
+      margin: 0;
+      font-size: 9.7px;
+      line-height: 1.24;
+      color: #2A3547;
+    }
+
+    /* BAND 3: 3x3 REGIONAL DISPATCH & CENTRAL WORLD MAP GRID (684px) */
+    .grid-band {
+      height: 684px;
+      flex-shrink: 0;
+      padding: 4px 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 332px);
+      grid-template-rows: 222px 222px 220px;
+      gap: 6px;
+      background: #F4EFE4;
+    }
+    .card {
+      background: #FAF7F0;
+      border: 1px solid #C8BEA8;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-hdr {
+      height: 22px;
+      flex-shrink: 0;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FAF7F0;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+    .card-hdr-l {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hdr-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(250, 247, 240, 0.22);
+      border: 1px solid rgba(250, 247, 240, 0.7);
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #FAF7F0;
+    }
+    .hdr-sub {
+      font-size: 8px;
+      font-weight: 600;
+      opacity: 0.88;
+      letter-spacing: 0.4px;
+    }
+    .bg-eastasia { background: #234B6E; }
+    .bg-mideast { background: #C9781A; }
+    .bg-europe { background: #3B4B63; }
+    .bg-namerica { background: #186A70; }
+    .bg-map { background: #121A2B; }
+    .bg-sasia { background: #B8651B; }
+    .bg-latam { background: #246A46; }
+    .bg-africa { background: #B8292F; }
+    .bg-science { background: #121A2B; }
+
+    .card-body {
+      padding: 6px 7px 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      flex: 1;
+      overflow: hidden;
+    }
+    .top-split {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .top-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vignette {
+      width: 106px;
+      height: 82px;
+      flex-shrink: 0;
+      border: 1px solid #C8BEA8;
+      background: #EFE9DA;
+      display: block;
+    }
+    .bottom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px dashed #D6CEBC;
+      padding-top: 6px;
+    }
+    .item {
+      margin: 0;
+      font-size: 10.3px;
+      line-height: 1.28;
+      color: #202B3D;
+    }
+    .item b {
+      color: #121A2B;
+      font-weight: 700;
+    }
+
+    /* CENTERPIECE WORLD MAP + OCEANIA CARD */
+    .map-wrap {
+      padding: 4px 6px 2px 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #FAF7F0;
+    }
+    .oceania-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #C8BEA8;
+      background: #F6F1E6;
+      overflow: hidden;
+    }
+    .oceania-hdr {
+      height: 18px;
+      flex-shrink: 0;
+      background: #186A70;
+      color: #FAF7F0;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.8px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+    .oceania-body {
+      flex: 1;
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+    }
+    .oceania-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .oceania-item {
+      margin: 0;
+      font-size: 9.7px;
+      line-height: 1.22;
+      color: #202B3D;
+    }
+    .oceania-item b {
+      color: #121A2B;
+    }
+    .oceania-art {
+      width: 82px;
+      height: 50px;
+      flex-shrink: 0;
+      border: 1px solid #C8BEA8;
+      display: block;
+    }
+
+    /* BAND 4: ATTRIBUTION FOOTER (28px) */
+    .footer {
+      height: 28px;
+      flex-shrink: 0;
+      background: #121A2B;
+      border-top: 2px solid #D4A13E;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #EFE7D6;
+      font-size: 8.8px;
+      font-weight: 700;
+      letter-spacing: 0.65px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <!-- BAND 1: MASTHEAD (74px) -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <h1 class="masthead-date">THURSDAY, 3 DECEMBER 2026</h1>
+        <div class="masthead-kicker">THE WORLD IN ONE DAY &nbsp;|&nbsp; 36 VERIFIED STORIES &nbsp;|&nbsp; 10 REGIONS &nbsp;|&nbsp; 13 DRAWN SCENES</div>
+      </div>
+      <div class="market-grid">
+        <div class="pill"><span class="pill-lbl">BRENT</span><span class="val-amber">$95.69 ▲</span></div>
+        <div class="pill"><span class="pill-lbl">DOW</span><span class="val-up">+0.6% ▲</span></div>
+        <div class="pill"><span class="pill-lbl">NASDAQ</span><span class="val-dn">-0.4% ▼</span></div>
+        <div class="pill"><span class="pill-lbl">NVDA</span><span class="val-dn">-3.0% ▼</span></div>
+      </div>
+    </header>
+
+    <!-- BAND 2: 4-PANEL ILLUSTRATED HERO STRIP (238px) -->
+    <section class="hero-strip">
+
+      <!-- HERO 1: EASTERN EUROPE -->
+      <article class="hero-card crimson">
+        <svg class="hero-art" viewBox="0 0 244 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="h1sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#172034"/>
+              <stop offset="55%" stop-color="#3C2B3B"/>
+              <stop offset="100%" stop-color="#B95439"/>
+            </linearGradient>
+            <radialGradient id="h1glow" cx="76%" cy="62%" r="36%">
+              <stop offset="0%" stop-color="#F7C259" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#D94932" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#3C2B3B" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="h1smoke" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#222530" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#4A4550" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <rect width="244" height="132" fill="url(#h1sky)"/>
+          <rect width="244" height="132" fill="url(#h1glow)"/>
+          <!-- Distant Kyiv skyline & Opera domes -->
+          <path d="M0,104 L0,84 L18,84 L18,74 L30,74 L30,86 L46,86 L46,68 L52,61 L58,68 L58,85 L128,85 L128,70 L138,60 L148,70 L148,78 L166,78 L166,64 L173,53 L180,64 L180,80 L198,80 L198,69 L212,69 L212,83 L244,83 L244,104 Z" fill="#1E273B"/>
+          <!-- Opera House dome -->
+          <path d="M126,82 Q138,56 150,82 Z" fill="#2A354E"/>
+          <rect x="137" y="54" width="2" height="8" fill="#D4A13E"/>
+          <!-- Smoke plume rising from strike zone -->
+          <path d="M174,84 C172,70 184,60 192,46 C202,28 220,16 244,8 L244,32 C222,38 206,50 195,66 C188,75 186,84 186,84 Z" fill="url(#h1smoke)"/>
+          <circle cx="179" cy="79" r="5" fill="#F29E38" opacity="0.85"/>
+          <!-- German Embassy neoclassical colonnade foreground left -->
+          <rect x="12" y="64" width="98" height="44" fill="#E8DFCD" stroke="#182032" stroke-width="1"/>
+          <polygon points="8,64 61,51 114,64" fill="#323F58" stroke="#182032" stroke-width="1"/>
+          <rect x="18" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <rect x="31" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <rect x="44" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <rect x="72" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <rect x="85" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <rect x="98" y="68" width="6" height="38" fill="#FAF7F0"/>
+          <!-- Arched portal & blast scorch on right cornice -->
+          <path d="M55,106 L55,83 A6,6 0 0,1 67,83 L67,106 Z" fill="#263147"/>
+          <rect x="20" y="75" width="7" height="10" fill="#F2B94B" opacity="0.75"/>
+          <rect x="34" y="75" width="7" height="10" fill="#F2B94B" opacity="0.75"/>
+          <path d="M90,64 L110,64 L110,85 Q98,79 90,64 Z" fill="#26252F" opacity="0.72"/>
+          <!-- Dnieper foreground street/water reflection -->
+          <rect x="0" y="106" width="244" height="26" fill="#151E30"/>
+          <line x1="22" y1="115" x2="72" y2="115" stroke="#D97E3E" stroke-width="1.2" opacity="0.65"/>
+          <line x1="146" y1="119" x2="210" y2="119" stroke="#F0A84C" stroke-width="1.4" opacity="0.7"/>
+          <line x1="88" y1="124" x2="132" y2="124" stroke="#6E82A3" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <div class="hero-body">
+          <div class="hero-tag-row">
+            <span class="pin-dot" style="background:#B8292F;">1</span>
+            <span class="hero-tag tag-crimson">Eastern Europe</span>
+          </div>
+          <h2 class="hero-hed">KYIV BARRAGE DAMAGES GERMAN EMBASSY</h2>
+          <p class="hero-sum">Strikes kill civilians in Kyiv &amp; Kharkiv; EU commandos board tanker <em>Soufia 1</em> off Oman.</p>
+        </div>
+      </article>
+
+      <!-- HERO 2: MIDDLE EAST & OIL -->
+      <article class="hero-card amber">
+        <svg class="hero-art" viewBox="0 0 244 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="h2sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#201829"/>
+              <stop offset="50%" stop-color="#8B3726"/>
+              <stop offset="100%" stop-color="#E5A23E"/>
+            </linearGradient>
+            <linearGradient id="h2sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7B4C2E"/>
+              <stop offset="45%" stop-color="#24384E"/>
+              <stop offset="100%" stop-color="#111C2D"/>
+            </linearGradient>
+          </defs>
+          <rect width="244" height="82" fill="url(#h2sky)"/>
+          <circle cx="128" cy="68" r="19" fill="#FCE08B" opacity="0.92"/>
+          <!-- Strait of Hormuz flanking cliffs -->
+          <path d="M0,82 L0,46 L26,52 L54,68 L84,82 Z" fill="#1F2536"/>
+          <path d="M244,82 L244,40 L214,49 L186,66 L160,82 Z" fill="#1A2030"/>
+          <!-- Water -->
+          <rect x="0" y="82" width="244" height="50" fill="url(#h2sea)"/>
+          <ellipse cx="128" cy="92" rx="44" ry="4" fill="#F2B857" opacity="0.45"/>
+          <!-- Large VLCC oil tanker -->
+          <path d="M52,96 L174,96 L186,86 L62,86 Z" fill="#121826"/>
+          <rect x="64" y="82" width="92" height="4" fill="#8C2A2A"/>
+          <rect x="148" y="68" width="16" height="18" fill="#EDE6D6"/>
+          <rect x="152" y="71" width="9" height="4" fill="#121826"/>
+          <rect x="142" y="63" width="5" height="23" fill="#2A354D"/>
+          <line x1="78" y1="82" x2="142" y2="82" stroke="#9BA4B5" stroke-width="1.5"/>
+          <rect x="92" y="75" width="3" height="7" fill="#44526E"/>
+          <rect x="116" y="75" width="3" height="7" fill="#44526E"/>
+          <!-- Patrol craft & helicopter silhouette -->
+          <path d="M18,107 L44,107 L48,103 L20,103 Z" fill="#162133"/>
+          <path d="M196,42 L208,42 L214,44 L196,44 Z" fill="#121826"/>
+          <line x1="190" y1="39" x2="216" y2="39" stroke="#121826" stroke-width="1.2"/>
+          <!-- Crisp embedded Brent chart pill -->
+          <rect x="146" y="7" width="91" height="28" rx="3" fill="#121A2B" fill-opacity="0.86" stroke="#D4A13E" stroke-width="0.9"/>
+          <polyline points="152,29 164,25 174,26 184,18 194,14" fill="none" stroke="#F2B84B" stroke-width="1.6"/>
+          <circle cx="194" cy="14" r="2" fill="#F2B84B"/>
+          <text x="200" y="18" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FAF7F0">BRENT</text>
+          <text x="200" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#F2B84B">$95.69</text>
+        </svg>
+        <div class="hero-body">
+          <div class="hero-tag-row">
+            <span class="pin-dot" style="background:#C9781A;">2</span>
+            <span class="hero-tag tag-amber">Middle East &amp; Oil</span>
+          </div>
+          <h2 class="hero-hed">HORMUZ SQUEEZE LIFTS BRENT TO $95.69</h2>
+          <p class="hero-sum">Gulf traffic at 1/3 pre-war pace; Iran defies U.S. blockade; UN cites Lebanon abuses.</p>
+        </div>
+      </article>
+
+      <!-- HERO 3: AMERICAS -->
+      <article class="hero-card teal">
+        <svg class="hero-art" viewBox="0 0 244 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="h3sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#132234"/>
+              <stop offset="60%" stop-color="#254C61"/>
+              <stop offset="100%" stop-color="#4A7E8F"/>
+            </linearGradient>
+          </defs>
+          <rect width="244" height="132" fill="url(#h3sky)"/>
+          <!-- Storm clouds -->
+          <path d="M-10,36 Q24,14 58,28 Q88,12 126,26 Q165,10 205,28 Q232,18 254,32 L254,0 L-10,0 Z" fill="#1C2D42" opacity="0.9"/>
+          <path d="M0,48 Q42,30 82,42 Q128,28 172,44 Q212,32 248,46 L248,22 L0,22 Z" fill="#2A445C" opacity="0.72"/>
+          <!-- LA Downtown skyline -->
+          <path d="M62,96 L62,64 L74,64 L74,96 M78,96 L78,52 L88,46 L94,52 L94,96 M98,96 L98,38 L106,30 L114,38 L114,96 M118,96 L118,58 L132,58 L132,96 M136,96 L136,44 L148,44 L152,32 L154,44 L154,96 M158,96 L158,68 L174,68 L174,96" fill="#16283B"/>
+          <!-- Wind-bent California palm trees -->
+          <path d="M24,102 Q30,78 39,58" fill="none" stroke="#101B29" stroke-width="3"/>
+          <path d="M39,58 Q26,52 17,59 M39,58 Q29,46 19,48 M39,58 Q46,45 56,50 M39,58 Q49,54 57,62 M39,58 Q42,64 46,72" fill="none" stroke="#101B29" stroke-width="2" stroke-linecap="round"/>
+          <path d="M208,102 Q212,80 220,62" fill="none" stroke="#101B29" stroke-width="3"/>
+          <path d="M220,62 Q208,56 198,62 M220,62 Q212,50 202,51 M220,62 Q228,50 238,55 M220,62 Q231,58 238,66" fill="none" stroke="#101B29" stroke-width="2" stroke-linecap="round"/>
+          <!-- Flooded boulevard & reflections -->
+          <rect x="0" y="96" width="244" height="36" fill="#133344"/>
+          <ellipse cx="95" cy="112" rx="34" ry="3.5" fill="#4BA8B8" opacity="0.4"/>
+          <ellipse cx="176" cy="118" rx="42" ry="3" fill="#F2BA57" opacity="0.45"/>
+          <circle cx="52" cy="94" r="2.2" fill="#FCE29C"/>
+          <circle cx="192" cy="94" r="2.2" fill="#FCE29C"/>
+          <line x1="48" y1="104" x2="58" y2="104" stroke="#FCE29C" stroke-width="1.5" opacity="0.8"/>
+          <line x1="186" y1="106" x2="198" y2="106" stroke="#FCE29C" stroke-width="1.5" opacity="0.8"/>
+          <!-- Torrential diagonal rain streaks -->
+          <g stroke="#D9EEF5" stroke-width="1" stroke-opacity="0.45">
+            <line x1="22" y1="8" x2="8" y2="38"/><line x1="56" y1="14" x2="40" y2="48"/>
+            <line x1="92" y1="6" x2="76" y2="40"/><line x1="130" y1="12" x2="112" y2="52"/>
+            <line x1="168" y1="10" x2="150" y2="48"/><line x1="204" y1="14" x2="188" y2="50"/>
+            <line x1="36" y1="54" x2="20" y2="92"/><line x1="78" y1="58" x2="62" y2="94"/>
+            <line x1="120" y1="50" x2="104" y2="90"/><line x1="164" y1="56" x2="148" y2="92"/>
+            <line x1="212" y1="52" x2="196" y2="90"/><line x1="234" y1="22" x2="218" y2="62"/>
+          </g>
+        </svg>
+        <div class="hero-body">
+          <div class="hero-tag-row">
+            <span class="pin-dot" style="background:#186A70;">3</span>
+            <span class="hero-tag tag-teal">Americas</span>
+          </div>
+          <h2 class="hero-hed">RECORD LA DELUGE &amp; SENATE AI HEARING</h2>
+          <p class="hero-sum">Rain doubles 1925 mark, forcing emergency; Nvidia CEO testifies on China chip curbs.</p>
+        </div>
+      </article>
+
+      <!-- HERO 4: SPACE & EAST ASIA -->
+      <article class="hero-card navy">
+        <svg class="hero-art" viewBox="0 0 244 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="h4space" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0A101E"/>
+              <stop offset="100%" stop-color="#162747"/>
+            </linearGradient>
+            <radialGradient id="h4earth" cx="18%" cy="108%" r="72%">
+              <stop offset="0%" stop-color="#1A5C94"/>
+              <stop offset="68%" stop-color="#103663"/>
+              <stop offset="92%" stop-color="#48BFE8"/>
+              <stop offset="100%" stop-color="#48BFE8" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="h4earthClip">
+              <circle cx="42" cy="136" r="93"/>
+            </clipPath>
+          </defs>
+          <rect width="244" height="132" fill="url(#h4space)"/>
+          <!-- Starfield -->
+          <g fill="#FAF7F0">
+            <circle cx="28" cy="18" r="1" opacity="0.8"/><circle cx="72" cy="24" r="0.8" opacity="0.6"/>
+            <circle cx="116" cy="14" r="1.1" opacity="0.9"/><circle cx="164" cy="22" r="0.8" opacity="0.7"/>
+            <circle cx="218" cy="18" r="1.2" opacity="0.85"/><circle cx="192" cy="48" r="0.9" opacity="0.65"/>
+            <circle cx="228" cy="84" r="1" opacity="0.75"/><circle cx="156" cy="108" r="0.9" opacity="0.7"/>
+          </g>
+          <!-- Sunlit crescent Earth over West Africa -->
+          <circle cx="42" cy="136" r="96" fill="url(#h4earth)"/>
+          <g clip-path="url(#h4earthClip)">
+            <path d="M-4,88 L22,82 L48,80 L70,92 L78,108 L64,124 L54,136 L-4,136 Z" fill="#6F7D56" opacity="0.86"/>
+            <path d="M10,74 Q36,68 62,78" fill="none" stroke="#FAF7F0" stroke-width="2.5" stroke-opacity="0.48" stroke-linecap="round"/>
+            <path d="M24,104 Q52,98 78,108" fill="none" stroke="#FAF7F0" stroke-width="2" stroke-opacity="0.42" stroke-linecap="round"/>
+          </g>
+          <!-- Gravity assist trajectory arc -->
+          <path d="M6,44 Q112,32 232,96" fill="none" stroke="#E8BA58" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+          <!-- Europa Clipper Spacecraft -->
+          <g transform="translate(154,50) rotate(-18)">
+            <!-- Solar arrays -->
+            <rect x="-52" y="-7" width="42" height="14" fill="#1D4D82" stroke="#85C7F2" stroke-width="0.9"/>
+            <rect x="10" y="-7" width="42" height="14" fill="#1D4D82" stroke="#85C7F2" stroke-width="0.9"/>
+            <line x1="-38" y1="-7" x2="-38" y2="7" stroke="#62A5D9" stroke-width="0.6"/>
+            <line x1="-24" y1="-7" x2="-24" y2="7" stroke="#62A5D9" stroke-width="0.6"/>
+            <line x1="24" y1="-7" x2="24" y2="7" stroke="#62A5D9" stroke-width="0.6"/>
+            <line x1="38" y1="-7" x2="38" y2="7" stroke="#62A5D9" stroke-width="0.6"/>
+            <!-- Gold foil bus & high-gain dish -->
+            <rect x="-10" y="-9" width="20" height="18" rx="2" fill="#D4A13E" stroke="#FAF7F0" stroke-width="0.8"/>
+            <ellipse cx="0" cy="-14" rx="11" ry="4" fill="#EFE4C8" stroke="#D4A13E" stroke-width="1"/>
+            <line x1="0" y1="-9" x2="0" y2="-14" stroke="#121A2B" stroke-width="1.2"/>
+            <!-- Magnetometer boom -->
+            <line x1="0" y1="9" x2="0" y2="26" stroke="#D4A13E" stroke-width="1.2"/>
+            <circle cx="0" cy="26" r="2" fill="#F2C864"/>
+          </g>
+        </svg>
+        <div class="hero-body">
+          <div class="hero-tag-row">
+            <span class="pin-dot" style="background:#121A2B;">10</span>
+            <span class="hero-tag tag-navy">Space &amp; East Asia</span>
+          </div>
+          <h2 class="hero-hed">EUROPA CLIPPER FLYBY &amp; KIM IN BEIJING</h2>
+          <p class="hero-sum">NASA calibrates 9 Jupiter instruments off Africa; Kim wraps Dec 1–3 Xi summit.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- BAND 3: 3x3 REGIONAL DISPATCH & CENTRAL WORLD MAP GRID (684px) -->
+    <main class="grid-band">
+
+      <!-- [1] ROW 1 COL 1: EAST ASIA -->
+      <section class="card">
+        <header class="card-hdr bg-eastasia">
+          <span class="card-hdr-l"><span class="hdr-pin">4</span>EAST ASIA</span>
+          <span class="hdr-sub">BEIJING • TOKYO • ULSAN</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>Beijing State Visit:</b> Kim Jong Un wraps Dec 1–3 talks with Xi Jinping, deepening ties.</p>
+              <p class="item"><b>East China Sea:</b> Japan stays on high alert after China combat air patrols.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v5bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1D3352"/>
+                  <stop offset="100%" stop-color="#A84237"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v5bg)"/>
+              <!-- Stepped palace roofline -->
+              <path d="M6,64 L6,44 L16,44 L22,36 L44,36 L50,44 L60,44 L60,64 Z" fill="#182236"/>
+              <rect x="26" y="45" width="14" height="19" fill="#C9781A" opacity="0.45"/>
+              <!-- Delta patrol jet arc -->
+              <path d="M12,24 Q46,10 78,20" fill="none" stroke="#F0C76B" stroke-width="1" stroke-dasharray="3 2"/>
+              <polygon points="82,19 72,16 75,20 71,23" fill="#FAF7F0"/>
+              <!-- EV plant & charge bolt right -->
+              <rect x="64" y="48" width="28" height="16" fill="#186A70"/>
+              <polygon points="79,50 75,56 79,56 77,62 84,55 80,55" fill="#F2C864"/>
+              <rect x="0" y="64" width="98" height="12" fill="#121A2B"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Hyundai Ulsan EV Hub:</b> Opens its first new South Korean auto plant in 30 years.</p>
+            <p class="item"><b>Cyber Initiative Tokyo 2026:</b> Japan pushes binding rules against AI cyberattacks &amp; leaks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [2] ROW 1 COL 2: MIDDLE EAST & GULF -->
+      <section class="card">
+        <header class="card-hdr bg-mideast">
+          <span class="card-hdr-l"><span class="hdr-pin">2</span>MIDDLE EAST &amp; GULF</span>
+          <span class="hdr-sub">HORMUZ • LEBANON • GAZA</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>UN Lebanon Report:</b> OHCHR cites war-crime grounds; military talks set next week.</p>
+              <p class="item"><b>Hormuz &amp; Rial:</b> Iran vows blockade pushback as Gulf shipping stays at 1/3 pace.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v6bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#35202D"/>
+                  <stop offset="65%" stop-color="#C96A2A"/>
+                  <stop offset="100%" stop-color="#E7B359"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v6bg)"/>
+              <!-- Levant hills & cypress -->
+              <path d="M0,56 Q28,38 56,50 Q76,40 98,52 L98,76 L0,76 Z" fill="#2A2635"/>
+              <path d="M18,56 L21,34 L24,56 Z" fill="#18202E"/>
+              <path d="M27,57 L29,40 L31,57 Z" fill="#18202E"/>
+              <!-- UN olive emblem circle -->
+              <circle cx="72" cy="24" r="11" fill="#186A70" stroke="#FAF7F0" stroke-width="1"/>
+              <path d="M66,26 Q66,31 72,32 Q78,31 78,26" fill="none" stroke="#FAF7F0" stroke-width="1.4"/>
+              <circle cx="72" cy="23" r="4.5" fill="none" stroke="#FAF7F0" stroke-width="1"/>
+              <rect x="0" y="62" width="98" height="14" fill="#162133"/>
+              <line x1="42" y1="68" x2="88" y2="68" stroke="#E4A74B" stroke-width="1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Assad Adviser Extradited:</b> Lebanon sends Bassam Hassan to France over 2013 gas attacks.</p>
+            <p class="item"><b>Riyadh &amp; Gaza:</b> Houthi debris strikes Saudi office tower; winter storms flood Gaza tents.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [3] ROW 1 COL 3: EUROPE & UK -->
+      <section class="card">
+        <header class="card-hdr bg-europe">
+          <span class="card-hdr-l"><span class="hdr-pin">5</span>EUROPE &amp; UK</span>
+          <span class="hdr-sub">LONDON • VERONA • AT SEA</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>Diesel Deal Stalls:</b> Tankers reverse as U.S. banks shun provisional Russian cargo.</p>
+              <p class="item"><b>Royal Security Denied:</b> UK refuses Harry &amp; Meghan taxpayer police upgrade.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v7bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#223147"/>
+                  <stop offset="100%" stop-color="#6C7D94"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v7bg)"/>
+              <!-- Westminster Elizabeth Tower & Palace -->
+              <rect x="14" y="20" width="11" height="40" fill="#182233"/>
+              <polygon points="14,20 19.5,7 25,20" fill="#182233"/>
+              <circle cx="19.5" cy="27" r="3.5" fill="#F2C96B"/>
+              <rect x="25" y="42" width="44" height="18" fill="#233046"/>
+              <polygon points="48,42 52,29 56,42" fill="#233046"/>
+              <!-- Maritime helm wheel right -->
+              <circle cx="77" cy="40" r="10.5" fill="none" stroke="#FAF7F0" stroke-width="1.6"/>
+              <circle cx="77" cy="40" r="3" fill="#D4A13E"/>
+              <line x1="77" y1="25" x2="77" y2="55" stroke="#FAF7F0" stroke-width="1.3"/>
+              <line x1="62" y1="40" x2="92" y2="40" stroke="#FAF7F0" stroke-width="1.3"/>
+              <line x1="66.5" y1="29.5" x2="87.5" y2="50.5" stroke="#FAF7F0" stroke-width="1.1"/>
+              <line x1="87.5" y1="29.5" x2="66.5" y2="50.5" stroke="#FAF7F0" stroke-width="1.1"/>
+              <rect x="0" y="60" width="98" height="16" fill="#152236"/>
+              <line x1="12" y1="67" x2="55" y2="67" stroke="#9BB0C9" stroke-width="1" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>BBC Mideast Review:</b> Board orders independent audit of Gaza, West Bank &amp; Lebanon news.</p>
+            <p class="item"><b>IMO &amp; Verona Rally:</b> London talks weigh ship carbon cap; Salvini rallies League youth.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [4] ROW 2 COL 1: NORTH AMERICA -->
+      <section class="card">
+        <header class="card-hdr bg-namerica">
+          <span class="card-hdr-l"><span class="hdr-pin">3</span>NORTH AMERICA</span>
+          <span class="hdr-sub">WASHINGTON • OTTAWA • DETROIT</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>Ford 800k SUV Recall:</b> Bronco Sport &amp; Escape cited for cracked-converter CO risk.</p>
+              <p class="item"><b>House BAAJA &amp; Canada:</b> Passes jobs bill echoing Canada's Bill C-39.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v8bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#173847"/>
+                  <stop offset="100%" stop-color="#3E7C85"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v8bg)"/>
+              <!-- Capitol Dome -->
+              <rect x="10" y="44" width="46" height="18" fill="#EFE7D6"/>
+              <path d="M22,44 C22,26 44,26 44,44 Z" fill="#FAF7F0"/>
+              <rect x="31" y="21" width="4" height="7" fill="#FAF7F0"/>
+              <line x1="33" y1="16" x2="33" y2="21" stroke="#FAF7F0" stroke-width="1.2"/>
+              <!-- SUV recall silhouette & warning triangle -->
+              <path d="M50,62 L52,51 L62,48 L78,48 L88,53 L90,62 Z" fill="#182233" stroke="#FAF7F0" stroke-width="0.6"/>
+              <circle cx="59" cy="62" r="4" fill="#121A2B" stroke="#C8BEA8" stroke-width="1"/>
+              <circle cx="81" cy="62" r="4" fill="#121A2B" stroke="#C8BEA8" stroke-width="1"/>
+              <polygon points="76,14 66,31 86,31" fill="#F2B84B" stroke="#121A2B" stroke-width="1"/>
+              <rect x="75" y="19" width="2" height="6" fill="#121A2B"/>
+              <circle cx="76" cy="28" r="1.1" fill="#121A2B"/>
+              <rect x="0" y="64" width="98" height="12" fill="#121A2B"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Epstein $35M Settlement:</b> Federal judge gives final approval to class-action payout.</p>
+            <p class="item"><b>Nvidia &amp; U.S. Markets:</b> Huang faces Senate after 12h House session; Dow +0.6%, Nasdaq -0.4%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [5] ROW 2 COL 2: CENTERPIECE WORLD DISPATCH MAP + OCEANIA INSET -->
+      <section class="card">
+        <header class="card-hdr bg-map">
+          <span class="card-hdr-l">WORLD DISPATCH MAP</span>
+          <span class="hdr-sub">10 REGIONS • DEC 3, 2026</span>
+        </header>
+        <div class="map-wrap">
+          <svg width="318" height="114" viewBox="0 0 314 114" xmlns="http://www.w3.org/2000/svg">
+            <rect width="314" height="114" fill="#E6EDF2" stroke="#C8BEA8" stroke-width="0.8"/>
+            <!-- Subtle ocean graticule -->
+            <g stroke="#CFD9E1" stroke-width="0.6">
+              <line x1="0" y1="28" x2="314" y2="28"/><line x1="0" y1="65" x2="314" y2="65" stroke-dasharray="3 2"/>
+              <line x1="0" y1="95" x2="314" y2="95"/><line x1="78" y1="0" x2="78" y2="114"/>
+              <line x1="157" y1="0" x2="157" y2="114"/><line x1="236" y1="0" x2="236" y2="114"/>
+            </g>
+            <!-- Land silhouettes (geodetic projection) -->
+            <g fill="#D5CCB7" stroke="#857B67" stroke-width="0.7" stroke-linejoin="round">
+              <!-- North America + Greenland -->
+              <polygon points="13,11 39,8 74,13 85,21 89,13 109,22 95,30 92,32 86,44 79,41 72,44 81,48 88,58 84,59 73,53 65,49 58,39 54,37 49,30 49,24 34,17"/>
+              <polygon points="109,2 140,3 120,15 112,15"/>
+              <!-- South America -->
+              <polygon points="89,58 94,55 103,57 113,65 127,70 123,80 115,89 106,95 100,101 98,111 92,109 95,91 95,80 86,70"/>
+              <!-- Europe & UK -->
+              <polygon points="149,34 149,29 155,29 154,25 159,23 164,20 164,18 161,14 171,8 181,6 194,10 190,28 183,27 181,31 176,34 173,32 169,28 165,29 160,33"/>
+              <polygon points="152,23 153,17 156,18 158,22"/>
+              <!-- Africa & Madagascar -->
+              <polygon points="148,39 152,35 166,34 170,39 185,39 194,55 201,55 194,64 192,75 188,86 181,93 173,95 167,79 165,62 150,61 142,53 143,46"/>
+              <polygon points="200,76 198,86 195,86 196,78"/>
+              <!-- Asia + Japan + SE Islands -->
+              <polygon points="181,34 190,28 194,10 218,5 248,1 279,4 312,10 298,15 280,22 271,29 270,36 267,36 261,33 263,39 263,46 251,48 252,55 247,65 242,52 237,48 231,47 224,59 215,44 207,44 208,47 195,54 188,42 188,39 188,34"/>
+              <polygon points="270,39 276,36 280,31 283,29 279,31 275,35"/>
+              <polygon points="240,61 248,68 256,70 250,64"/>
+              <polygon points="256,64 262,62 261,69 255,68"/>
+              <polygon points="269,66 280,71 276,74 268,69"/>
+              <!-- Australia & NZ -->
+              <polygon points="256,84 263,80 271,75 276,78 281,75 290,88 288,96 277,95 270,92 257,94"/>
+              <polygon points="309,96 312,97 304,104 303,103"/>
+            </g>
+            <!-- Europa Clipper flyby arc off West Africa -->
+            <path d="M126,72 Q137,54 152,52" fill="none" stroke="#D4A13E" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+            <!-- 10 Color-Coded Locator Pins -->
+            <g font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" text-anchor="middle" dominant-baseline="central">
+              <circle cx="185" cy="23" r="5.8" fill="#B8292F" stroke="#FAF7F0" stroke-width="0.9"/><text x="185" y="23" fill="#FAF7F0">1</text>
+              <circle cx="201" cy="43" r="5.8" fill="#C9781A" stroke="#FAF7F0" stroke-width="0.9"/><text x="201" y="43" fill="#FAF7F0">2</text>
+              <circle cx="72" cy="34" r="5.8" fill="#186A70" stroke="#FAF7F0" stroke-width="0.9"/><text x="72" y="34" fill="#FAF7F0">3</text>
+              <circle cx="266" cy="35" r="5.8" fill="#234B6E" stroke="#FAF7F0" stroke-width="0.9"/><text x="266" y="35" fill="#FAF7F0">4</text>
+              <circle cx="157" cy="24" r="5.8" fill="#3B4B63" stroke="#FAF7F0" stroke-width="0.9"/><text x="157" y="24" fill="#FAF7F0">5</text>
+              <circle cx="231" cy="50" r="5.8" fill="#B8651B" stroke="#FAF7F0" stroke-width="0.9"/><text x="231" y="50" fill="#FAF7F0">6</text>
+              <circle cx="106" cy="83" r="5.8" fill="#246A46" stroke="#FAF7F0" stroke-width="0.9"/><text x="106" y="83" fill="#FAF7F0">7</text>
+              <circle cx="183" cy="58" r="5.8" fill="#B8292F" stroke="#FAF7F0" stroke-width="0.9"/><text x="183" y="58" fill="#FAF7F0">8</text>
+              <circle cx="283" cy="92" r="5.8" fill="#186A70" stroke="#FAF7F0" stroke-width="0.9"/><text x="283" y="92" fill="#FAF7F0">9</text>
+              <circle cx="139" cy="59" r="6" fill="#121A2B" stroke="#E4BA58" stroke-width="1"/><text x="139" y="59" fill="#E4BA58">10</text>
+            </g>
+          </svg>
+        </div>
+        <!-- OCEANIA INSET -->
+        <div class="oceania-box">
+          <div class="oceania-hdr">
+            <span>[9] OCEANIA</span>
+            <span>NSW • ADELAIDE</span>
+          </div>
+          <div class="oceania-body">
+            <div class="oceania-list">
+              <p class="oceania-item"><b>SE Australia Fire Alert:</b> Hot, windy front escalates bushfire danger toward Sydney.</p>
+              <p class="oceania-item"><b>Adelaide Canoe Sprint:</b> 160 athletes from 9 nations launch LA 2028 qualifiers.</p>
+            </div>
+            <svg class="oceania-art" viewBox="0 0 82 50" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v9bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#A83A27"/>
+                  <stop offset="55%" stop-color="#DF9235"/>
+                  <stop offset="100%" stop-color="#186A70"/>
+                </linearGradient>
+              </defs>
+              <rect width="82" height="50" fill="url(#v9bg)"/>
+              <circle cx="22" cy="18" r="8" fill="#FDE18D" opacity="0.9"/>
+              <path d="M0,34 L18,24 L38,31 L56,28 L82,34 L82,50 L0,50 Z" fill="#182233"/>
+              <!-- Sprint canoe on West Lakes -->
+              <rect x="0" y="34" width="82" height="16" fill="#144E59"/>
+              <path d="M36,41 L74,41 L78,39 L40,39 Z" fill="#FAF7F0"/>
+              <circle cx="55" cy="36" r="1.8" fill="#121A2B"/>
+              <line x1="52" y1="35" x2="60" y2="44" stroke="#E4BA58" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- [6] ROW 2 COL 3: SOUTH & SE ASIA -->
+      <section class="card">
+        <header class="card-hdr bg-sasia">
+          <span class="card-hdr-l"><span class="hdr-pin">6</span>SOUTH &amp; SE ASIA</span>
+          <span class="hdr-sub">XIAMEN • DELHI • DHAKA</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>UNESCO <em>Chud Thai</em>:</b> Xiamen session inscribes traditional Thai attire as heritage.</p>
+              <p class="item"><b>India Parliament &amp; Border:</b> Rajya Sabha delimitation vote; Dhaka river talks.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v10bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3E1E2B"/>
+                  <stop offset="100%" stop-color="#9A541C"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v10bg)"/>
+              <!-- India Gate / arched monument back -->
+              <path d="M58,64 L58,28 L86,28 L86,64 L78,64 L78,42 A6,6 0 0,0 66,42 L66,64 Z" fill="#2A1D29" opacity="0.65"/>
+              <!-- Golden Chud Thai Chada crown & pleated sabai sash -->
+              <polygon points="32,10 26,26 38,26" fill="#F2C864" stroke="#121A2B" stroke-width="0.7"/>
+              <circle cx="32" cy="30" r="5" fill="#DFAA68"/>
+              <path d="M21,38 L44,38 L48,64 L16,64 Z" fill="#C9781A"/>
+              <path d="M22,38 L41,62 L32,64 L18,44 Z" fill="#F2C864" stroke="#8C4E12" stroke-width="0.6"/>
+              <rect x="0" y="64" width="98" height="12" fill="#121A2B"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Sri Lanka &amp; Hasina:</b> IMF unlocks $340M tranche; ex-PM postpones Bangladesh return to Dec 31.</p>
+            <p class="item"><b>Raipur 2nd ODI:</b> India faces South Africa amid pre-IPL auction player withdrawals.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [7] ROW 3 COL 1: LATIN AMERICA -->
+      <section class="card">
+        <header class="card-hdr bg-latam">
+          <span class="card-hdr-l"><span class="hdr-pin">7</span>LATIN AMERICA</span>
+          <span class="hdr-sub">ARGENTINA • BRAZIL • MEXICO</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>Argentina Deals:</b> $50B Vaca Muerta LNG FID, $8.7B Vicuña mine &amp; U.S. pact.</p>
+              <p class="item"><b>Brazil Amazon Ban:</b> Bars burned-land use after 20-yr Nov peak; Flávio Bolsonaro freeze.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v11bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E3F39"/>
+                  <stop offset="100%" stop-color="#5B8B5C"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v11bg)"/>
+              <!-- Andean peaks & LNG flare -->
+              <polygon points="0,58 20,24 42,58" fill="#2A3E52"/>
+              <polygon points="20,24 14,35 20,33 26,35" fill="#FAF7F0"/>
+              <line x1="11" y1="62" x2="11" y2="44" stroke="#121A2B" stroke-width="1.6"/>
+              <circle cx="11" cy="42" r="2.8" fill="#F29E38"/>
+              <!-- Amazon layered canopy -->
+              <circle cx="54" cy="52" r="14" fill="#1C5438"/>
+              <circle cx="72" cy="48" r="16" fill="#246A46"/>
+              <circle cx="88" cy="54" r="12" fill="#184730"/>
+              <rect x="0" y="64" width="98" height="12" fill="#121A2B"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Mexico Bombs &amp; Storms:</b> Zacatecas cartel car bombs spur Army push; Tijuana &amp; Baja flood.</p>
+            <p class="item"><b>MERCOSUR-EU Forum:</b> Officials &amp; firms map rollout of interim trade agreement.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [8] ROW 3 COL 2: AFRICA -->
+      <section class="card">
+        <header class="card-hdr bg-africa">
+          <span class="card-hdr-l"><span class="hdr-pin">8</span>AFRICA</span>
+          <span class="hdr-sub">SUDAN • LAGOS • NIGER</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>UN Famine Warning:</b> "Flashing red" crisis in Sudan, S. Sudan &amp; Somalia; 137k+ flee Blue Nile.</p>
+              <p class="item"><b>Sudan Peace Quad:</b> UAE withdraws from 4-nation mediation group.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="v12bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3F1822"/>
+                  <stop offset="65%" stop-color="#B8292F"/>
+                  <stop offset="100%" stop-color="#E49642"/>
+                </linearGradient>
+              </defs>
+              <rect width="98" height="76" fill="url(#v12bg)"/>
+              <!-- Savanna acacia & relief signal -->
+              <path d="M0,60 Q48,54 98,60 L98,64 L0,64 Z" fill="#1D2230"/>
+              <line x1="25" y1="60" x2="25" y2="42" stroke="#1D2230" stroke-width="2"/>
+              <ellipse cx="25" cy="40" rx="16" ry="4" fill="#1D2230"/>
+              <!-- CAF golden trophy silhouette right -->
+              <path d="M64,22 L80,22 L76,40 L68,40 Z" fill="#F2C864" stroke="#121A2B" stroke-width="0.8"/>
+              <circle cx="72" cy="18" r="5" fill="#F2C864" stroke="#121A2B" stroke-width="0.8"/>
+              <rect x="66" y="42" width="12" height="5" fill="#D4A13E"/>
+              <rect x="63" y="47" width="18" height="6" fill="#121A2B"/>
+              <rect x="0" y="64" width="98" height="12" fill="#121A2B"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>CAF Awards Lagos:</b> Hakimi defends Men's Player of the Year; Malawi's Chawinga wins Women's.</p>
+            <p class="item"><b>Niger &amp; South Africa:</b> IMF clears $33M Niger tranche; SA marks disability rights day.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- [9] ROW 3 COL 3: SCIENCE, CLIMATE & MARKETS -->
+      <section class="card">
+        <header class="card-hdr bg-science">
+          <span class="card-hdr-l"><span class="hdr-pin">10</span>SCIENCE, CLIMATE &amp; MARKETS</span>
+          <span class="hdr-sub">QUANTUM • COP31</span>
+        </header>
+        <div class="card-body">
+          <div class="top-split">
+            <div class="top-text">
+              <p class="item"><b>Royal Society First:</b> K. Vijay Raghavan named UK Royal Society's first Indian Foreign Secretary.</p>
+              <p class="item"><b>Post-COP31 Reset:</b> Markets weigh Antalya impasse with no fossil-fuel deal.</p>
+            </div>
+            <svg class="vignette" viewBox="0 0 98 76" xmlns="http://www.w3.org/2000/svg">
+              <rect width="98" height="76" fill="#121A2B"/>
+              <!-- Quantum lattice left -->
+              <g stroke="#4EC5E8" stroke-width="0.9" opacity="0.75">
+                <line x1="16" y1="20" x2="38" y2="20"/><line x1="16" y1="42" x2="38" y2="42"/>
+                <line x1="16" y1="20" x2="16" y2="42"/><line x1="38" y1="20" x2="38" y2="42"/>
+                <line x1="16" y1="20" x2="38" y2="42"/><line x1="38" y1="20" x2="16" y2="42"/>
+              </g>
+              <circle cx="16" cy="20" r="2.8" fill="#F2C864"/>
+              <circle cx="38" cy="20" r="2.8" fill="#4EC5E8"/>
+              <circle cx="16" cy="42" r="2.8" fill="#4EC5E8"/>
+              <circle cx="38" cy="42" r="2.8" fill="#F2C864"/>
+              <circle cx="27" cy="31" r="3.2" fill="#FAF7F0"/>
+              <!-- Power grid pylon & rising load curve right -->
+              <polyline points="50,54 62,48 72,38 82,24 92,16" fill="none" stroke="#F2B84B" stroke-width="1.8"/>
+              <path d="M68,62 L73,26 L78,62 M65,36 L81,36 M63,46 L83,46" fill="none" stroke="#8596B0" stroke-width="1.2"/>
+              <rect x="0" y="64" width="98" height="12" fill="#0B111E"/>
+            </svg>
+          </div>
+          <div class="bottom-list">
+            <p class="item"><b>Quantum &amp; AI Grid:</b> Quantinuum targets 2028–29 systems as AI data centers strain power grids.</p>
+            <p class="item"><b>Europa Clipper Flyby:</b> Sweeps past West Africa calibrating all 9 instruments for Jupiter 2030.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BAND 4: ATTRIBUTION FOOTER (28px) -->
+    <footer class="footer">
+      THURSDAY, 3 DECEMBER 2026 &nbsp;|&nbsp; 36 VERIFIED STORIES &nbsp;|&nbsp; 10 REGIONS &nbsp;|&nbsp; 13 DRAWN SCENES &nbsp;|&nbsp; SOURCES: REUTERS, AP, BBC, UN, NASA, IMF, UNESCO, AL JAZEERA, SENATE.GOV
+    </footer>
+
+  </div>
+</body>
+</html>
